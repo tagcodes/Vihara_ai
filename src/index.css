@@ -1,0 +1,33 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Palette: auction-house navy + brass on a cool white, emerald for "you can buy" states. */
+:root{
+  --bg:246 248 251; --card:255 255 255; --fg:15 27 45; --muted:241 244 248; --mfg:93 107 126; --line:226 231 238;
+  --primary:20 48 84; --pfg:255 255 255; --accent:196 138 44; --afg:255 255 255; --soft:237 242 249;
+  --good:22 128 82; --goodsoft:225 245 235; --warn:176 104 18; --warnsoft:253 241 222; --bad:196 50 50; --badsoft:252 230 230;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:10 15 24; --card:18 25 37; --fg:232 237 244; --muted:26 35 50; --mfg:150 163 181; --line:38 49 66;
+  --primary:147 187 240; --pfg:10 18 32; --accent:226 176 92; --afg:24 16 4; --soft:24 36 56;
+  --good:84 205 145; --goodsoft:18 48 34; --warn:236 170 90; --warnsoft:52 36 14; --bad:240 128 128; --badsoft:60 24 24; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:10 15 24; --card:18 25 37; --fg:232 237 244; --muted:26 35 50; --mfg:150 163 181; --line:38 49 66;
+  --primary:147 187 240; --pfg:10 18 32; --accent:226 176 92; --afg:24 16 4; --soft:24 36 56;
+  --good:84 205 145; --goodsoft:18 48 34; --warn:236 170 90; --warnsoft:52 36 14; --bad:240 128 128; --badsoft:60 24 24; color-scheme:dark}
+
+html,body{background:rgb(var(--bg));color:rgb(var(--fg))}
+body{font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:"Plus Jakarta Sans",Inter,system-ui,sans-serif;text-wrap:balance;letter-spacing:-.015em}
+.tnum{font-variant-numeric:tabular-nums}
+.gutter{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+:focus-visible{outline:2px solid rgb(var(--accent));outline-offset:2px}
+.no-scrollbar::-webkit-scrollbar{display:none}.no-scrollbar{scrollbar-width:none}
+@keyframes fadein{from{opacity:.0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.anim-in{animation:fadein .25s ease-out}
+@keyframes flash{0%{background:rgb(var(--goodsoft))}100%{background:transparent}}
+.flash{animation:flash 1.2s ease-out}
+@keyframes ping2{75%,100%{transform:scale(2.2);opacity:0}}
+.live-dot{position:relative}.live-dot::after{content:"";position:absolute;inset:0;border-radius:9999px;background:inherit;animation:ping2 1.4s cubic-bezier(0,0,.2,1) infinite}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
